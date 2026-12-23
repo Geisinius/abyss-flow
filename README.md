@@ -1,6 +1,6 @@
 # Abyss Flow
 
-[Deutsch](README.de.md)
+[Download Abyss Flow 1.0 (.zip)](https://github.com/Geisinius/abyss-flow/releases/download/v1.0/abyss-flow-1.0.zip) · [Deutsch](README.de.md)
 
 An animated wallpaper for KDE Plasma 6. Light travels along shifting contours on a black background. Qt Quick and a GLSL shader render the animation in real time. No Steam or Wallpaper Engine installation is required.
 
