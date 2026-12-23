@@ -1,0 +1,10 @@
+{
+  "KPackageStructure": "Plasma/Wallpaper",
+  "KPlugin": {
+    "Id": "local.abyssflow",
+    "Name": "Abyss Flow",
+    "Icon": "preferences-desktop-wallpaper",
+    "Version": "1.0",
+    "EnabledByDefault": true
+  }
+}

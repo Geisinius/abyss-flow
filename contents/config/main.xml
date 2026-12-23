@@ -1,0 +1,16 @@
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="GlowMode" type="Int"><default>1</default></entry>
+    <entry name="Speed" type="Int"><default>100</default></entry>
+    <entry name="Radius" type="Int"><default>13</default></entry>
+    <entry name="Thickness" type="Int"><default>100</default></entry>
+    <entry name="Density" type="Int"><default>100</default></entry>
+    <entry name="Brightness" type="Int"><default>100</default></entry>
+    <entry name="Glow" type="Int"><default>100</default></entry>
+    <entry name="Fps" type="Int"><default>30</default></entry>
+    <entry name="BaseTint" type="Color"><default>#1d0c38</default></entry>
+    <entry name="AccentA" type="Color"><default>#db03ff</default></entry>
+    <entry name="AccentB" type="Color"><default>#05d9ff</default></entry>
+  </group>
+</kcfg>
