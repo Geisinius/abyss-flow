@@ -25,6 +25,7 @@ Right-click the desktop, open **Desktop and Wallpaper Settings**, and choose **A
 - **Gentle Waves** (default) lights up neighboring contours in sequence. **Free Glow** spreads highlights across the pattern. **Individual Sparks** traces single contours.
 - Pick one of nine palettes or choose your own line, rim and core colors.
 - Adjust speed, motion radius, line width and density, brightness, glow intensity and frame rate (5–60 FPS).
+- **Auto-pause** freezes the animation when the focused window is fullscreen on any monitor. Switching focus to a normal window resumes it. Optional settings cover maximized windows and battery power. Disable “Watch windows on all screens” to check only this wallpaper's monitor. Preferences are per monitor. The battery option needs Plasma's battery module.
 
 The interface supports English and German. The shader uses pure black (`#000000`) between the glowing lines. Randomized motion does not guarantee protection against OLED burn-in.
 
@@ -47,7 +48,7 @@ qsb --qt6 --qsbversion 64 -o contents/ui/adjustable.frag.qsb contents/ui/adjusta
 Commit your changes, then package the release with `metadata.json` at the archive root:
 
 ```sh
-git archive --format=zip -o ../abyss-flow-1.0.zip HEAD metadata.json contents
+git archive --format=zip -o ../abyss-flow-1.0.zip HEAD metadata.json contents LICENSE
 ```
 
 Visual inspiration: [Iridescence of the Abyss on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3526975255). This independent implementation contains no Workshop files.

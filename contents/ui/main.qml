@@ -4,8 +4,17 @@ import org.kde.plasma.plasmoid
 WallpaperItem {
     id: root
     clip: true
+    PauseMonitor {
+        id: monitor
+        fullscreen: root.configuration.PauseFullscreen
+        maximized: root.configuration.PauseMaximized
+        allScreens: root.configuration.PauseAllScreens
+        battery: root.configuration.PauseBattery
+    }
     ShaderEffect {
         id: flow
+        layer.enabled: monitor.paused
+        layer.live: false
         property real phase: 0
         property real driftX: Math.random() * 200 * Math.PI
         property real driftY: Math.random() * 200 * Math.PI
@@ -88,7 +97,8 @@ WallpaperItem {
         Timer {
             interval: Math.max(1, Math.round(1000 / root.configuration.Fps))
             repeat: true
-            running: flow.visible
+            running: flow.visible && !monitor.paused
+            onRunningChanged: if (running) previous = Date.now()
             property double previous: Date.now()
             property real heading: Math.random() * 2 * Math.PI
             property real turn: 0

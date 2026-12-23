@@ -25,6 +25,7 @@ Wähle per Rechtsklick auf den Desktop **Arbeitsfläche konfigurieren → Hinter
 - **Sanfte Wellen** (Standard) lässt benachbarte Linien versetzt aufleuchten. **Freies Leuchten** verteilt Reflexe über das Muster. **Einzelne Lichtpunkte** verfolgt die Kurven einzelner Linien.
 - Neun Farbpaletten oder eigene Farben für Linien, Rand und Kern.
 - Geschwindigkeit, Bewegungsradius, Linienbreite, Liniendichte, Helligkeit, Leuchtintensität und Bildrate (5–60 FPS).
+- **Automatische Pause** friert die Animation ein, wenn das aktive Fenster auf einem beliebigen Monitor im Vollbild läuft. Beim Wechsel zu einem normalen Fenster läuft sie weiter. Maximierte Fenster und Akkubetrieb sind optional. Deaktiviere „Fenster auf allen Monitoren beachten“, um nur diesen Monitor zu berücksichtigen. Die Einstellungen gelten pro Monitor. Für den Akkubetrieb wird das Plasma-Akkumodul benötigt.
 
 Das Muster verändert sich zufallsgesteuert. Freie Flächen sind im Shader schwarz (`#000000`). Das garantiert keinen Schutz vor OLED-Burn-in.
 
@@ -47,7 +48,7 @@ qsb --qt6 --qsbversion 64 -o contents/ui/adjustable.frag.qsb contents/ui/adjusta
 Nach dem Commit die Release-ZIP mit `metadata.json` auf der obersten Ebene erstellen:
 
 ```sh
-git archive --format=zip -o ../abyss-flow-1.0.zip HEAD metadata.json contents
+git archive --format=zip -o ../abyss-flow-1.0.zip HEAD metadata.json contents LICENSE
 ```
 
 Optische Inspiration: [Iridescence of the Abyss – Steam-Workshop-Vorschau](https://steamcommunity.com/sharedfiles/filedetails/?id=3526975255). Eigenständige Implementierung ohne mitgelieferte Workshop-Dateien.

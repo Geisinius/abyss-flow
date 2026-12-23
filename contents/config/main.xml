@@ -1,6 +1,10 @@
 <kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
   <kcfgfile name=""/>
   <group name="General">
+    <entry name="PauseFullscreen" type="Bool"><default>true</default></entry>
+    <entry name="PauseMaximized" type="Bool"><default>false</default></entry>
+    <entry name="PauseAllScreens" type="Bool"><default>true</default></entry>
+    <entry name="PauseBattery" type="Bool"><default>false</default></entry>
     <entry name="GlowMode" type="Int"><default>1</default></entry>
     <entry name="Speed" type="Int"><default>100</default></entry>
     <entry name="Radius" type="Int"><default>13</default></entry>

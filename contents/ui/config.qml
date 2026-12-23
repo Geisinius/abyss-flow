@@ -19,6 +19,10 @@ Kirigami.FormLayout {
     property alias cfg_Brightness: brightness.value
     property alias cfg_Glow: glow.value
     property alias cfg_Fps: fps.value
+    property alias cfg_PauseFullscreen: fullscreen.checked
+    property alias cfg_PauseMaximized: maximized.checked
+    property alias cfg_PauseAllScreens: allScreens.checked
+    property alias cfg_PauseBattery: battery.checked
     property alias cfg_BaseTint: base.color
     property alias cfg_AccentA: first.color
     property alias cfg_AccentB: second.color
@@ -88,10 +92,24 @@ Kirigami.FormLayout {
         KQC.ColorButton { id: first; dialogTitle: root.de ? "Glow-Rand" : "Glow rim" }
         KQC.ColorButton { id: second; dialogTitle: root.de ? "Glow-Kern" : "Glow core" }
     }
+    ColumnLayout {
+        Kirigami.FormData.label: root.de ? "Automatische Pause:" : "Auto-pause:"
+        spacing: 0
+        QQC.CheckBox { id: fullscreen; text: root.de ? "Aktives Fenster im Vollbild" : "Active window is fullscreen" }
+        QQC.CheckBox { id: maximized; text: root.de ? "Aktives Fenster maximiert" : "Active window is maximized" }
+        QQC.CheckBox {
+            id: allScreens
+            enabled: fullscreen.checked || maximized.checked
+            text: root.de ? "Fenster auf allen Monitoren beachten" : "Watch windows on all screens"
+        }
+        QQC.CheckBox { id: battery; text: root.de ? "Im Akkubetrieb" : "On battery power" }
+    }
     QQC.Button {
         text: root.de ? "Standardwerte wiederherstellen" : "Restore defaults"
         onClicked: {
             mode.currentIndex = 1
+            fullscreen.checked = allScreens.checked = true
+            maximized.checked = battery.checked = false
             speed.value = thickness.value = density.value = brightness.value = glow.value = 100
             radius.value = 13
             fps.value = 30

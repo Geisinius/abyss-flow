@@ -3,6 +3,9 @@
   "KPlugin": {
     "Id": "local.abyssflow",
     "Name": "Abyss Flow",
+    "License": "MIT",
+    "Description": "Animated glowing contours with fullscreen auto-pause",
+    "Description[de]": "Animierte Leuchtkonturen mit automatischer Vollbildpause",
     "Icon": "preferences-desktop-wallpaper",
     "Version": "1.0",
     "EnabledByDefault": true
