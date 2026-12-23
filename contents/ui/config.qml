@@ -6,6 +6,7 @@ import org.kde.kquickcontrols as KQC
 
 Kirigami.FormLayout {
     id: root
+    readonly property bool de: (Qt.locale().uiLanguages[0] || Qt.locale().name).startsWith("de")
     property var configDialog
     property var wallpaperConfiguration
     twinFormLayouts: parentLayout
@@ -23,14 +24,14 @@ Kirigami.FormLayout {
     property alias cfg_AccentB: second.color
     readonly property var presets: [
         ["Abyss · Original", "#1d0c38", "#db03ff", "#05d9ff"],
-        ["Gletschereis", "#071d38", "#087aff", "#b9ffff"],
-        ["Polarlicht", "#052d28", "#00e688", "#94faff"],
+        [de ? "Gletschereis" : "Glacier Ice", "#071d38", "#087aff", "#b9ffff"],
+        [de ? "Polarlicht" : "Northern Lights", "#052d28", "#00e688", "#94faff"],
         ["Lava", "#360906", "#ff3409", "#ffda53"],
-        ["Sonnenuntergang", "#300e2c", "#ff2977", "#ffad45"],
-        ["Kirschblüte", "#320e22", "#ff499b", "#ffe4ee"],
+        [de ? "Sonnenuntergang" : "Sunset", "#300e2c", "#ff2977", "#ffad45"],
+        [de ? "Kirschblüte" : "Cherry Blossom", "#320e22", "#ff499b", "#ffe4ee"],
         ["Amethyst", "#1c0937", "#843cff", "#edbcff"],
-        ["Bernstein", "#291905", "#ff9400", "#fff4a8"],
-        ["Silber", "#181818", "#929292", "#ffffff"]
+        [de ? "Bernstein" : "Amber", "#291905", "#ff9400", "#fff4a8"],
+        [de ? "Silber" : "Silver", "#181818", "#929292", "#ffffff"]
     ]
     function applyPreset(index) {
         const preset = presets[index]
@@ -60,34 +61,35 @@ Kirigami.FormLayout {
     }
     QQC.ComboBox {
         id: mode
-        Kirigami.FormData.label: "Glow-Bewegung:"
-        model: ["Freies Leuchten", "Sanfte Wellen", "Einzelne Lichtpunkte"]
+        Kirigami.FormData.label: root.de ? "Glow-Bewegung:" : "Glow motion:"
+        model: root.de ? ["Freies Leuchten", "Sanfte Wellen", "Einzelne Lichtpunkte"]
+                       : ["Free Glow", "Gentle Waves", "Individual Sparks"]
         Layout.preferredWidth: 288
     }
-    Setting { id: speed; Kirigami.FormData.label: "Geschwindigkeit:" }
-    Setting { id: radius; Kirigami.FormData.label: "Bewegungsradius:"; low: 0; high: 35; step: 1 }
-    Setting { id: thickness; Kirigami.FormData.label: "Linienbreite:"; low: 25 }
-    Setting { id: density; Kirigami.FormData.label: "Liniendichte:"; low: 25; high: 200 }
-    Setting { id: brightness; Kirigami.FormData.label: "Helligkeit:" }
-    Setting { id: glow; Kirigami.FormData.label: "Leuchtintensität:"; low: 0 }
-    Setting { id: fps; Kirigami.FormData.label: "Bildrate:"; low: 5; high: 60; suffix: " FPS" }
+    Setting { id: speed; Kirigami.FormData.label: root.de ? "Geschwindigkeit:" : "Speed:" }
+    Setting { id: radius; Kirigami.FormData.label: root.de ? "Bewegungsradius:" : "Motion radius:"; low: 0; high: 35; step: 1 }
+    Setting { id: thickness; Kirigami.FormData.label: root.de ? "Linienbreite:" : "Line width:"; low: 25 }
+    Setting { id: density; Kirigami.FormData.label: root.de ? "Liniendichte:" : "Line density:"; low: 25; high: 200 }
+    Setting { id: brightness; Kirigami.FormData.label: root.de ? "Helligkeit:" : "Brightness:" }
+    Setting { id: glow; Kirigami.FormData.label: root.de ? "Leuchtintensität:" : "Glow intensity:"; low: 0 }
+    Setting { id: fps; Kirigami.FormData.label: root.de ? "Bildrate:" : "Frame rate:"; low: 5; high: 60; suffix: " FPS" }
     QQC.ComboBox {
-        Kirigami.FormData.label: "Farbpalette:"
+        Kirigami.FormData.label: root.de ? "Farbpalette:" : "Color palette:"
         Layout.preferredWidth: 288
         model: root.presets.map(p => p[0])
         currentIndex: root.presets.findIndex(p => Qt.colorEqual(base.color,p[1])
             && Qt.colorEqual(first.color,p[2]) && Qt.colorEqual(second.color,p[3]))
-        displayText: currentIndex < 0 ? "Benutzerdefiniert" : currentText
+        displayText: currentIndex < 0 ? (root.de ? "Benutzerdefiniert" : "Custom") : currentText
         onActivated: index => root.applyPreset(index)
     }
     RowLayout {
-        Kirigami.FormData.label: "Linien / Rand / Kern:"
-        KQC.ColorButton { id: base; dialogTitle: "Linienfarbe" }
-        KQC.ColorButton { id: first; dialogTitle: "Glow-Rand" }
-        KQC.ColorButton { id: second; dialogTitle: "Glow-Kern" }
+        Kirigami.FormData.label: root.de ? "Linien / Rand / Kern:" : "Lines / rim / core:"
+        KQC.ColorButton { id: base; dialogTitle: root.de ? "Linienfarbe" : "Line color" }
+        KQC.ColorButton { id: first; dialogTitle: root.de ? "Glow-Rand" : "Glow rim" }
+        KQC.ColorButton { id: second; dialogTitle: root.de ? "Glow-Kern" : "Glow core" }
     }
     QQC.Button {
-        text: "Standardwerte wiederherstellen"
+        text: root.de ? "Standardwerte wiederherstellen" : "Restore defaults"
         onClicked: {
             mode.currentIndex = 1
             speed.value = thickness.value = density.value = brightness.value = glow.value = 100
