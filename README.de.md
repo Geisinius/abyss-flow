@@ -2,7 +2,7 @@
 <p align="center">Für OLED entwickelt · KDE Plasma 6 · Tiefschwarzer Hintergrund · Automatische Vollbildpause</p>
 
 <p align="center">
-  <a href="https://github.com/Geisinius/abyss-flow/releases/download/v1.0/abyss-flow-1.0.zip"><strong>Version 1.0 herunterladen (.zip)</strong></a> ·
+  <a href="https://github.com/Geisinius/abyss-flow/releases/download/v1.1/abyss-flow-1.1.zip"><strong>Version 1.1 herunterladen (.zip)</strong></a> ·
   <a href="#installation">Installation</a> · <a href="#farbpaletten">Farbpaletten</a> · <a href="README.md">English</a>
 </p>
 
@@ -23,7 +23,7 @@ Bleibt dein Zweitmonitor beim Spielen sichtbar, deaktiviere dort **Fenster auf a
 Du brauchst KDE Plasma 6 mit Grafikbeschleunigung und `kpackagetool6`. Öffne im Ordner der heruntergeladenen Release-ZIP ein Terminal. Die Datei bleibt gepackt.
 
 ```sh
-kpackagetool6 -t Plasma/Wallpaper -i "$PWD/abyss-flow-1.0.zip"
+kpackagetool6 -t Plasma/Wallpaper -i "$PWD/abyss-flow-1.1.zip"
 ```
 
 Wähle per Rechtsklick auf den Desktop **Arbeitsfläche konfigurieren → Hintergrundbildtyp → Abyss Flow**. Falls der Eintrag fehlt, öffne den Dialog erneut oder melde dich einmal ab und wieder an. Die Auswahl gilt pro Bildschirm.
@@ -83,7 +83,11 @@ qsb --qt6 --qsbversion 64 -o contents/ui/adjustable.frag.qsb contents/ui/adjusta
 Nach dem Commit die Release-ZIP mit `metadata.json` auf der obersten Ebene erstellen:
 
 ```sh
-git archive --format=zip -o ../abyss-flow-1.0.zip HEAD metadata.json contents LICENSE
+git archive --format=zip -o ../abyss-flow-1.1.zip HEAD metadata.json contents LICENSE LICENSE-MIT-1.0
 ```
 
 Optische Inspiration: [Iridescence of the Abyss – Steam-Workshop-Vorschau](https://steamcommunity.com/sharedfiles/filedetails/?id=3526975255). Eigenständige Implementierung ohne mitgelieferte Workshop-Dateien.
+
+## Lizenz
+
+Ab Version 1.1: [GPL-3.0-or-later](LICENSE). Version 1.0 bleibt unter der [MIT-Lizenz](LICENSE-MIT-1.0).

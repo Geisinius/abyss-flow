@@ -2,7 +2,7 @@
 <p align="center">Designed for OLED · KDE Plasma 6 · Pure black background · Fullscreen auto-pause</p>
 
 <p align="center">
-  <a href="https://github.com/Geisinius/abyss-flow/releases/download/v1.0/abyss-flow-1.0.zip"><strong>Download v1.0 (.zip)</strong></a> ·
+  <a href="https://github.com/Geisinius/abyss-flow/releases/download/v1.1/abyss-flow-1.1.zip"><strong>Download v1.1 (.zip)</strong></a> ·
   <a href="#install">Install</a> · <a href="#palettes">Palettes</a> · <a href="README.de.md">Deutsch</a>
 </p>
 
@@ -23,7 +23,7 @@ For a visible second screen, turn off **Watch windows on all screens** there to 
 You need KDE Plasma 6 with GPU acceleration and `kpackagetool6`. Open a terminal in the folder containing the release ZIP and run:
 
 ```sh
-kpackagetool6 -t Plasma/Wallpaper -i "$PWD/abyss-flow-1.0.zip"
+kpackagetool6 -t Plasma/Wallpaper -i "$PWD/abyss-flow-1.1.zip"
 ```
 
 Right-click the desktop, open **Desktop and Wallpaper Settings**, and choose **Abyss Flow** as the wallpaper type. Repeat for each monitor. If it doesn't appear, reopen the settings window or log out and back in.
@@ -83,7 +83,11 @@ qsb --qt6 --qsbversion 64 -o contents/ui/adjustable.frag.qsb contents/ui/adjusta
 Commit your changes, then package the release with `metadata.json` at the archive root:
 
 ```sh
-git archive --format=zip -o ../abyss-flow-1.0.zip HEAD metadata.json contents LICENSE
+git archive --format=zip -o ../abyss-flow-1.1.zip HEAD metadata.json contents LICENSE LICENSE-MIT-1.0
 ```
 
 Visual inspiration: [Iridescence of the Abyss on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3526975255). This independent implementation contains no Workshop files.
+
+## License
+
+From version 1.1: [GPL-3.0-or-later](LICENSE). Version 1.0 remains available under the [MIT license](LICENSE-MIT-1.0).

@@ -3,11 +3,11 @@
   "KPlugin": {
     "Id": "local.abyssflow",
     "Name": "Abyss Flow",
-    "License": "MIT",
+    "License": "GPL-3.0-or-later",
     "Description": "Animated glowing contours with fullscreen auto-pause",
     "Description[de]": "Animierte Leuchtkonturen mit automatischer Vollbildpause",
     "Icon": "preferences-desktop-wallpaper",
-    "Version": "1.0",
+    "Version": "1.1",
     "EnabledByDefault": true
   }
 }
