@@ -3,7 +3,6 @@ import org.kde.plasma.plasmoid
 
 WallpaperItem {
     id: root
-    clip: true
     PauseMonitor {
         id: monitor
         fullscreen: root.configuration.PauseFullscreen
@@ -13,14 +12,23 @@ WallpaperItem {
     }
     ShaderEffect {
         id: flow
+        anchors.fill: parent
         layer.enabled: monitor.paused
         layer.live: false
         property real phase: 0
         property real driftX: Math.random() * 200 * Math.PI
         property real driftY: Math.random() * 200 * Math.PI
         property real morph: Math.random() * 2 * Math.PI
-        property real ratio: width / Math.max(height, 1)
-        property real radius: root.height * root.configuration.Radius / 100
+        // Sample the old moving viewport directly. The paused layer now
+        // needs only the screen-sized texture, without the overscan.
+        readonly property real radius: height * root.configuration.Radius / 100
+        readonly property real scaleToField: 10 / (height + 2 * radius + 4)
+        readonly property real ratio: (width + 2 * radius + 4) * scaleToField / 10
+        readonly property vector2d span: Qt.vector2d(width*scaleToField, height*scaleToField)
+        readonly property vector2d origin: Qt.vector2d(
+            (2 + radius - radius*Math.cos(3*phase))*scaleToField,
+            (2 + radius - radius*Math.sin(3*phase))*scaleToField)
+        readonly property vector2d orbit: Qt.vector2d(1.6*Math.cos(phase), 1.6*Math.sin(phase))
         property real thickness: root.configuration.Thickness / 100
         property real density: root.configuration.Density / 100
         property real brightness: root.configuration.Brightness / 100
@@ -46,35 +54,50 @@ WallpaperItem {
         property vector4d spark14
         property vector4d spark15
         property var sparks: []
-        // Same contour field as the fragment shader, in warped coordinates.
-        function field(x,y) {
-            const u = x + .72*Math.sin(y*1.41+1) + .21*Math.cos(x*2.7+y)
-            const v = y + .72*Math.sin(x*1.41+3) + .21*Math.cos(y*2.7+x)
-            return 1.92*density*(Math.sin(u+v*.61+morph)+Math.cos(v*1.72-u*.35-morph)
-                +.56*Math.sin(u*2.1-v*.7)+.21*Math.cos(x*3.1+y*2.3))
-        }
         function advance(dt) {
-            const cx = driftX + 1.6*Math.cos(phase) + 5*ratio
-            const cy = driftY + 1.6*Math.sin(phase) + 5
+            const scale = 1.92*density, shape = morph
+            // Read QML state once per frame. Only differentiate the field
+            // when the particle needs to move or correct its position.
+            function field(x,y,s,tolerance) {
+                const a = y*1.41+1, b = x*1.41+3
+                const c = x*2.7+y, d = y*2.7+x
+                const u = x + .72*Math.sin(a) + .21*Math.cos(c)
+                const v = y + .72*Math.sin(b) + .21*Math.cos(d)
+                const e = u+v*.61+shape, f = v*1.72-u*.35-shape
+                const g = u*2.1-v*.7, h = x*3.1+y*2.3
+                const value = scale*(Math.sin(e)+Math.cos(f)+.56*Math.sin(g)+.21*Math.cos(h))
+                if (s && Math.abs(s.level-value) >= tolerance) {
+                    const ce = Math.cos(e), sf = Math.sin(f), cg = .56*Math.cos(g)
+                    const du = ce+.35*sf+2.1*cg, dv = .61*ce-1.72*sf-.7*cg
+                    const sc = .21*Math.sin(c), sd = .21*Math.sin(d), sh = .21*Math.sin(h)
+                    s.gx = scale*(du*(1-2.7*sc) + dv*(.72*1.41*Math.cos(b)-sd) - 3.1*sh)
+                    s.gy = scale*(du*(.72*1.41*Math.cos(a)-sc) + dv*(1-2.7*sd) - 2.3*sh)
+                }
+                return value
+            }
+            const cx = driftX + orbit.x + 5*ratio
+            const cy = driftY + orbit.y + 5
             const period = 200*Math.PI
+            const steps = Math.max(1,Math.ceil(dt/.035))
+            const particles = sparks
             for (let i=0; i<16; ++i) {
-                let s = sparks[i]
+                let s = particles[i]
                 if (!s || s.life<=0) {
                     const px = cx+(Math.random()-.5)*8*ratio
                     const py = cy+(Math.random()-.5)*8
-                    s = {px,py,level:Math.round(field(px,py)),age:0,life:8+Math.random()*12,
+                    s = {px,py,gx:0,gy:0,level:Math.round(field(px,py,null,0)),age:0,life:8+Math.random()*12,
                          speed:(i%2 ? 1 : -1)*(1.3+Math.random()*.8)}
-                    sparks[i] = s
+                    particles[i] = s
                 }
                 s.px += period*Math.round((cx-s.px)/period)
                 s.py += period*Math.round((cy-s.py)/period)
-                const steps = Math.max(1,Math.ceil(dt/.035))
                 for (let j=0;j<steps;++j) {
                     // Move tangent to the line, then project back onto its exact level.
                     for (let k=0;k<3;++k) {
-                        const h = field(s.px,s.py)
-                        const gx = (field(s.px+.001,s.py)-h)*1000
-                        const gy = (field(s.px,s.py+.001)-h)*1000
+                        const tolerance = k===2 ? .00001 : 0
+                        const h = field(s.px,s.py,s,tolerance)
+                        if (Math.abs(h-s.level)<tolerance) break
+                        const gx = s.gx, gy = s.gy
                         const norm = Math.max(.001,Math.sqrt(gx*gx+gy*gy))
                         const along = k===0 ? s.speed*dt/steps : 0
                         const across = Math.max(-.08,Math.min(.08,(s.level-h)/norm))
@@ -84,45 +107,42 @@ WallpaperItem {
                 }
                 s.age += dt
                 s.life -= dt
-                if (Math.abs(field(s.px,s.py)-s.level)>.025 ||
+                if (Math.abs(field(s.px,s.py,null,0)-s.level)>.025 ||
                     Math.abs(s.px-cx)>5*ratio+.5 || Math.abs(s.py-cy)>5.5) s.life=0
                 flow["spark"+i] = Qt.vector4d(s.px,s.py,s.level,Math.max(0,Math.min(1,s.age*3,s.life*3)))
             }
         }
-        width: root.width + 2 * radius + 4
-        height: root.height + 2 * radius + 4
-        x: -2 - radius + radius * Math.cos(phase * 3)
-        y: -2 - radius + radius * Math.sin(phase * 3)
         fragmentShader: Qt.resolvedUrl("adjustable.frag.qsb")
         Timer {
             interval: Math.max(1, Math.round(1000 / root.configuration.Fps))
             repeat: true
-            running: flow.visible && !monitor.paused
+            running: flow.visible && flow.width > 0 && flow.height > 0 &&
+                     flow.Window.visibility !== Window.Hidden &&
+                     flow.Window.visibility !== Window.Minimized && !monitor.paused
             onRunningChanged: if (running) previous = Date.now()
             property double previous: Date.now()
-            property real heading: Math.random() * 2 * Math.PI
-            property real turn: 0
-            property real remaining: 0
-            property real morphRate: 0
+            // This state has no UI bindings and needs no change notifications.
+            readonly property var motion: ({heading: Math.random()*2*Math.PI, turn:0, remaining:0, morphRate:0})
             onTriggered: {
                 const now = Date.now()
                 const dt = Math.max(0, Math.min(250, now - previous)) * root.configuration.Speed / 100000
                 previous = now
                 const tau = 2 * Math.PI
-                if (remaining <= 0) {
-                    remaining = 6 + Math.random() * 10
-                    turn = (Math.random() - 0.5) * 0.32
-                    morphRate = 0.06 + Math.random() * 0.12
+                const m = motion
+                if (m.remaining <= 0) {
+                    m.remaining = 6 + Math.random() * 10
+                    m.turn = (Math.random() - 0.5) * 0.32
+                    m.morphRate = 0.06 + Math.random() * 0.12
                 }
-                remaining -= dt
-                heading = (heading + turn * dt) % tau
+                m.remaining -= dt
+                m.heading = (m.heading + m.turn * dt) % tau
                 // All spatial frequencies are multiples of 0.01; wrap at 100 cycles.
                 const period = 100 * tau
-                flow.driftX = (flow.driftX + 0.22 * dt * Math.cos(heading) + period) % period
-                flow.driftY = (flow.driftY + 0.22 * dt * Math.sin(heading) + period) % period
-                flow.morph = (flow.morph + morphRate * dt) % tau
+                flow.driftX = (flow.driftX + 0.22 * dt * Math.cos(m.heading) + period) % period
+                flow.driftY = (flow.driftY + 0.22 * dt * Math.sin(m.heading) + period) % period
+                flow.morph = (flow.morph + m.morphRate * dt) % tau
                 flow.phase = (flow.phase + dt * tau / 60) % tau
-                if (flow.glowMode === 2) flow.advance(dt)
+                if (flow.glowMode === 2 && flow.glow > 0) flow.advance(dt)
             }
         }
     }

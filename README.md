@@ -2,7 +2,7 @@
 <p align="center">Designed for OLED · KDE Plasma 6 · Pure black background · Fullscreen auto-pause</p>
 
 <p align="center">
-  <a href="https://github.com/Geisinius/abyss-flow/releases/download/v1.1/abyss-flow-1.1.zip"><strong>Download v1.1 (.zip)</strong></a> ·
+  <a href="https://github.com/Geisinius/abyss-flow/releases/download/v1.2/abyss-flow-1.2.zip"><strong>Download v1.2 (.zip)</strong></a> ·
   <a href="#install">Install</a> · <a href="#palettes">Palettes</a> · <a href="README.de.md">Deutsch</a>
 </p>
 
@@ -23,10 +23,12 @@ For a visible second screen, turn off **Watch windows on all screens** there to 
 You need KDE Plasma 6 with GPU acceleration and `kpackagetool6`. Open a terminal in the folder containing the release ZIP and run:
 
 ```sh
-kpackagetool6 -t Plasma/Wallpaper -i "$PWD/abyss-flow-1.1.zip"
+kpackagetool6 -t Plasma/Wallpaper -i "$PWD/abyss-flow-1.2.zip"
 ```
 
 Right-click the desktop, open **Desktop and Wallpaper Settings**, and choose **Abyss Flow** as the wallpaper type. Repeat for each monitor. If it doesn't appear, reopen the settings window or log out and back in.
+
+**Updating?** Use `-u` instead of `-i` for an existing installation. Log out and back in if Plasma still shows the previous version.
 
 ## Palettes
 
@@ -38,7 +40,9 @@ Right-click the desktop, open **Desktop and Wallpaper Settings**, and choose **A
 | **Amethyst** | **Amber** | **Silver** |
 | ![Amethyst](docs/amethyst.png) | ![Amber](docs/amber.png) | ![Silver](docs/silver.png) |
 
-To match the preview, choose **Gentle Waves**, set line width to **150%**, density to **85%** and brightness to **145%**.
+**Defaults in 1.2:** Gentle Waves, **60% speed**, **10% motion radius**, **60% line density** and 30 FPS. Saved values take precedence. “Restore defaults” resets all options on the current screen.
+
+The preview shows a brighter configuration: 100% speed, 13% motion radius, 150% line width, 85% line density and 145% brightness.
 
 ## Customize
 
@@ -55,12 +59,17 @@ The interface supports English and German.
 
 Start at **30 FPS**. For borderless games that Plasma reports as maximized, enable **Active window is maximized** too.
 
-| State | Frames per second | GPU graphics engine time |
-|:---|---:|---:|
-| Gentle Waves | 30.2 | 0.21% |
-| Paused | 0 | <0.01% |
+Version 1.2 samples the moving viewport at screen size. The shader skips lighting outside the glow radius. Individual Sparks calculates contour directions on the CPU directly from the wave functions. Resolution and frame rate limits are unchanged.
 
-One isolated Qt Quick offscreen test at 2560 × 1440 on a Radeon RX 9070 XT, with default settings. Each row covers five seconds. GPU figures are the test process's DRM graphics engine time divided by elapsed time. The test excludes desktop compositing and does not measure game FPS.
+**GPU time per frame** for the shader at matching settings (60/10/60) on a Radeon RX 9070 XT at 2560 × 1440:
+
+| Mode | 1.1 | 1.2 |
+|:---|---:|---:|
+| Gentle Waves | 52.3 µs | 29.1 µs |
+| Free Glow | 37.8 µs | 22.7 µs |
+| Individual Sparks | 39.8 µs | 28.7 µs |
+
+Isolated OpenGL timings, rotating the test order: median of 200 batches of 12 draws after 20 warm-up batches. Results depend on hardware and system load. These measurements exclude desktop compositing and do not measure power usage.
 
 ## Uninstall
 
@@ -83,7 +92,7 @@ qsb --qt6 --qsbversion 64 -o contents/ui/adjustable.frag.qsb contents/ui/adjusta
 Commit your changes, then package the release with `metadata.json` at the archive root:
 
 ```sh
-git archive --format=zip -o ../abyss-flow-1.1.zip HEAD metadata.json contents LICENSE LICENSE-MIT-1.0
+git archive --format=zip -o ../abyss-flow-1.2.zip HEAD metadata.json contents LICENSE LICENSE-MIT-1.0
 ```
 
 Visual inspiration: [Iridescence of the Abyss on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3526975255). This independent implementation contains no Workshop files.

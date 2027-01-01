@@ -110,8 +110,9 @@ Kirigami.FormLayout {
             mode.currentIndex = 1
             fullscreen.checked = allScreens.checked = true
             maximized.checked = battery.checked = false
-            speed.value = thickness.value = density.value = brightness.value = glow.value = 100
-            radius.value = 13
+            speed.value = density.value = 60
+            radius.value = 10
+            thickness.value = brightness.value = glow.value = 100
             fps.value = 30
             root.applyPreset(0)
         }

@@ -7,7 +7,7 @@
     "Description": "Animated glowing contours with fullscreen auto-pause",
     "Description[de]": "Animierte Leuchtkonturen mit automatischer Vollbildpause",
     "Icon": "preferences-desktop-wallpaper",
-    "Version": "1.1",
+    "Version": "1.2",
     "EnabledByDefault": true
   }
 }
