@@ -25,10 +25,11 @@ WallpaperItem {
         readonly property real scaleToField: 10 / (height + 2 * radius + 4)
         readonly property real ratio: (width + 2 * radius + 4) * scaleToField / 10
         readonly property vector2d span: Qt.vector2d(width*scaleToField, height*scaleToField)
-        readonly property vector2d origin: Qt.vector2d(
-            (2 + radius - radius*Math.cos(3*phase))*scaleToField,
-            (2 + radius - radius*Math.sin(3*phase))*scaleToField)
-        readonly property vector2d orbit: Qt.vector2d(1.6*Math.cos(phase), 1.6*Math.sin(phase))
+        // Scalar bindings avoid constructing two QML vectors on every tick.
+        readonly property real originX: (2 + radius - radius*Math.cos(3*phase))*scaleToField
+        readonly property real originY: (2 + radius - radius*Math.sin(3*phase))*scaleToField
+        readonly property real orbitX: 1.6*Math.cos(phase)
+        readonly property real orbitY: 1.6*Math.sin(phase)
         property real thickness: root.configuration.Thickness / 100
         property real density: root.configuration.Density / 100
         property real brightness: root.configuration.Brightness / 100
@@ -75,8 +76,8 @@ WallpaperItem {
                 }
                 return value
             }
-            const cx = driftX + orbit.x + 5*ratio
-            const cy = driftY + orbit.y + 5
+            const cx = driftX + orbitX + 5*ratio
+            const cy = driftY + orbitY + 5
             const period = 200*Math.PI
             const steps = Math.max(1,Math.ceil(dt/.035))
             const particles = sparks

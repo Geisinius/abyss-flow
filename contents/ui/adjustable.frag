@@ -17,8 +17,10 @@ layout(std140,binding=0) uniform buf {
     float driftY;
     float morph;
     float glowMode;
-    vec2 origin;
-    vec2 orbit;
+    float originX;
+    float originY;
+    float orbitX;
+    float orbitY;
     vec4 spark0, spark1, spark2, spark3, spark4, spark5, spark6, spark7;
     vec4 spark8, spark9, spark10, spark11, spark12, spark13, spark14, spark15;
 };
@@ -27,8 +29,8 @@ float pulse(vec4 s, vec2 p, float contour) {
     return s.z == contour ? max(0.,1.-dot(delta,delta)*29.)*s.w : 0.;
 }
 void main() {
-    vec2 p = qt_TexCoord0 * span + origin + vec2(driftX,driftY);
-    p += orbit + .45*sin(.65*p.yx + vec2(2.,-3.)*phase);
+    vec2 p = qt_TexCoord0 * span + vec2(originX,originY) + vec2(driftX,driftY);
+    p += vec2(orbitX,orbitY) + .45*sin(.65*p.yx + vec2(2.,-3.)*phase);
     vec2 q = p + .72*sin(p.yx*1.41 + vec2(1.,3.)) + .21*cos(p*2.7+p.yx);
     float h = sin(q.x+q.y*.61+morph)+cos(q.y*1.72-q.x*.35-morph)
               +.56*sin(q.x*2.1-q.y*.7)+.21*cos(p.x*3.1+p.y*2.3);

@@ -2,7 +2,7 @@
 <p align="center">Für OLED entwickelt · KDE Plasma 6 · Tiefschwarzer Hintergrund · Automatische Vollbildpause</p>
 
 <p align="center">
-  <a href="https://github.com/Geisinius/abyss-flow/releases/download/v1.2/abyss-flow-1.2.zip"><strong>Version 1.2 herunterladen (.zip)</strong></a> ·
+  <a href="https://github.com/Geisinius/abyss-flow/releases/download/v1.3/abyss-flow-1.3.zip"><strong>Version 1.3 herunterladen (.zip)</strong></a> ·
   <a href="#installation">Installation</a> · <a href="#farbpaletten">Farbpaletten</a> · <a href="README.md">English</a>
 </p>
 
@@ -23,7 +23,7 @@ Bleibt dein Zweitmonitor beim Spielen sichtbar, deaktiviere dort **Fenster auf a
 Du brauchst KDE Plasma 6 mit Grafikbeschleunigung und `kpackagetool6`. Öffne im Ordner der heruntergeladenen Release-ZIP ein Terminal. Die Datei bleibt gepackt.
 
 ```sh
-kpackagetool6 -t Plasma/Wallpaper -i "$PWD/abyss-flow-1.2.zip"
+kpackagetool6 -t Plasma/Wallpaper -i "$PWD/abyss-flow-1.3.zip"
 ```
 
 Wähle per Rechtsklick auf den Desktop **Arbeitsfläche konfigurieren → Hintergrundbildtyp → Abyss Flow**. Falls der Eintrag fehlt, öffne den Dialog erneut oder melde dich einmal ab und wieder an. Die Auswahl gilt pro Bildschirm.
@@ -71,6 +71,8 @@ Seit Version 1.2 berechnet der Shader nur den sichtbaren Bildausschnitt und übe
 
 Isolierter OpenGL-Test mit wechselnder Reihenfolge: Median aus 200 Messungen mit je 12 Zeichenaufrufen nach 20 Aufwärmrunden. Die Werte hängen von Hardware und Auslastung ab. Sie erfassen weder die gesamte Desktop-Last noch den Stromverbrauch.
 
+Version 1.3 übergibt die Bewegung als vier einzelne Zahlen von QML an den Shader. Das spart die Konstruktion zweier Vektoren pro Bild. In einem separaten Qt-Test mit „Sanfte Wellen“ bei 2560 × 1440 und 30 FPS sank die CPU-Zeit pro Bild von 114 auf 107 µs (Median aus je acht Messungen à vier Sekunden). Die neun getesteten Bildpaare hatten identische RGB-Werte. Eine Stromersparnis ist nicht nachgewiesen.
+
 ## Entfernen
 
 Wechsle zuerst auf allen Bildschirmen zu einem anderen Hintergrundbild.
@@ -92,7 +94,7 @@ qsb --qt6 --qsbversion 64 -o contents/ui/adjustable.frag.qsb contents/ui/adjusta
 Nach dem Commit die Release-ZIP mit `metadata.json` auf der obersten Ebene erstellen:
 
 ```sh
-git archive --format=zip -o ../abyss-flow-1.2.zip HEAD metadata.json contents LICENSE LICENSE-MIT-1.0
+git archive --format=zip -o ../abyss-flow-1.3.zip HEAD metadata.json contents LICENSE LICENSE-MIT-1.0
 ```
 
 Optische Inspiration: [Iridescence of the Abyss – Steam-Workshop-Vorschau](https://steamcommunity.com/sharedfiles/filedetails/?id=3526975255). Eigenständige Implementierung ohne mitgelieferte Workshop-Dateien.
